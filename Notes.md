@@ -8,9 +8,11 @@ If queries are extended to include Java objects that are not part of the instanc
 
 ## Pass Java object to python
 
-Use `${query_val$}` in an interpolated string (enclosed in `'''`). This makes all Java fields and methods available in python. However, each access to the data requires a call to Java, which is inefficient.
+Use `${query_val$}` in an interpolated string (enclosed in `'''`). This makes all Java methods available in python. However, each access to the data requires a call to Java, which is inefficient. Fields a Java object can be accessed 
 
 ## Convert an ID to the corresponding Java object
 
 The python script has access to a global variable `to_java` that contains a reference to the mapping in Java. Use `to_java.getInstanceObject(id)` in python to get the Java object for the given id.
+
+See more documentation at [https://www.py4j.org/contents.html](https://www.py4j.org/contents.html)
  
