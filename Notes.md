@@ -18,8 +18,19 @@ See more py4j documentation at [https://www.py4j.org/contents.html](https://www.
 
 # Declarations for Z3
 
-* In a domain
-```
-declarations
-```
- 
+Z3 variables are declared in Python code, ideally in a domain, e.g.,
+        domain schedulability {
+            queries
+                val count = root.allSubcomponents.filter { 
+                    s -> s.isThread
+                }.size;
+            declarations 
+                '''
+                Periods = IntVector('period', ${count$}) 
+                Deadlines = IntVector('deadline', ${count$}) 
+                Responses = IntVector('response', ${count$})
+                '''
+        }
+
+SMT expressions can also be declared there, e.g., 
+`deadlines_leq_periods = [Deadlines[i] <= Periods[i] for i in range(len(Deadlines)]`
